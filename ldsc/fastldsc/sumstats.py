@@ -1158,8 +1158,49 @@ def estimate_rg(args, log):
                 RG.append(None)
     x = _rg_table_frame([rg_paths[0]] * (n_pheno - 1), rg_paths[1:], RG,
                         args.samp_prev[1:], args.pop_prev[1:])
-    log.log('\nSummary of Genetic Correlation Results\n' + x.to_string(header=True, index=False) + '\n')
+    log.log('\nSummary of Genetic Correlation Results\n' + _format_table(x) + '\n')
     return RG
+
+
+def _format_column(v, digits=4):
+    '''One column of the rg summary table as strings, with the rules ldsc.py gets from
+    pandas 0.20 at display.precision 4 (they decide how many digits of a p-value survive):
+    a float column is printed with four decimals, the whole column in scientific notation
+    when it holds a non-zero value below 1e-4 (or is long and holds one above 1e6), and
+    with trailing zeros shared by all values removed; a column that also holds 'NA'
+    (a failed pair) is printed with four significant digits.'''
+    v = np.asarray(v)
+    if v.dtype.kind == 'f':
+        ok = ~np.isnan(v)
+
+        def fmt(f):
+            return [f % a if k else 'NaN' for a, k in zip(v, ok)]
+        out = fmt('%% .%df' % digits)
+        a = np.abs(v[ok])
+        too_long = max([len(o) for o in out] + [0]) > digits + 6
+        if ((a < 10.0 ** -digits) & (a > 0)).any() or (too_long and (a > 1e6).any()):
+            return fmt('%% .%de' % digits)
+        num = [o for o in out if o != 'NaN']
+        while num and all(o.endswith('0') for o in num):
+            out = [o[:-1] if o != 'NaN' else o for o in out]
+            num = [o for o in out if o != 'NaN']
+        return [o + '0' if o.endswith('.') else o for o in out]
+    if v.dtype.kind in 'iu':
+        return [' %d' % a for a in v]
+    isf = lambda a: isinstance(a, (float, np.floating))  # noqa: E731
+    return [' NaN' if isf(a) and a != a else ('%% .%dg' % digits) % a if isf(a) else ' %s' % (a,)
+            for a in v]
+
+
+def _format_table(x):
+    '''Text of a data frame, columns formatted by _format_column (independent of the
+    installed pandas and of its display options).'''
+    cols = []
+    for c in x.columns:
+        vals = _format_column(x[c].values)
+        w = max([len(o) for o in vals] + [len(str(c)) + 1])
+        cols.append([str(c).rjust(w)] + [o.rjust(w) for o in vals])
+    return '\n'.join(' '.join(r)[1:] for r in zip(*cols))
 
 
 def _try(f):

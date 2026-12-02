@@ -12,7 +12,10 @@ sldp_py3() { local mod=$1; shift; PYTHONPATH=$EVAL/tools/sldp/sldp_py3:$EVAL/too
 export -f mesc_py2 sldp_py3
 export FM
 # fastStatGen
-export FASTLDSC="python3 $SUITE/ldsc/fastldsc.py" FASTMESC="python3 $SUITE/ldsc/fastmesc.py" FASTSLDP="python3 $SUITE/ldsc/fastsldp.py"
+# task 02 was re-recorded with the current copy of the repository (suite_next: the rg summary table
+# prints p-values as ldsc.py does); tasks 03 and 04 keep the copy they were recorded with
+export LDSC_SUITE=${LDSC_SUITE:-$EVAL/suite_next}
+export FASTLDSC="python3 $LDSC_SUITE/ldsc/fastldsc.py" FASTMESC="python3 $SUITE/ldsc/fastmesc.py" FASTSLDP="python3 $SUITE/ldsc/fastsldp.py"
 # native (binary) form of the reference LD Score files for fastldsc (--cache-dir), filled once by
 # setup/stage_ldsc_family.sh native02; NATIVE=0 makes ours.sh of task 02 parse the text files instead
 export LDSC_CACHE=$DATA/ldsc/native/cache

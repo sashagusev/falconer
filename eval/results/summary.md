@@ -8,15 +8,15 @@
 | 01_ldscore | test | ours.t1 | yes | 85.53 | 84.02 | 1939.0 | 8.03 | 2.19 |  |
 | 01_ldscore | test | ours.t8 | yes | 21.63 | 94.69 | 2182.9 | 31.75 | 1.94 |  |
 | 01_ldscore | test | reference | reference | 686.8 | 682.41 | 4245.5 |  |  |  |
-| 02_ldsc_regression | dev | ours.t1 | yes | 64.31 | 53.75 | 1389.2 | 9.29 | 5.08 | h2_bias -0.004087; h2_rmse 0.03089; h2_cover95 0.8125; rg_bias -0.007124; rg_rmse 0.02828; rg_cover95 0.9524 |
-| 02_ldsc_regression | dev | ours.t8 | yes | 30.17 | 69.17 | 1346.7 | 19.81 | 5.24 | h2_bias -0.004087; h2_rmse 0.03089; h2_cover95 0.8125; rg_bias -0.007124; rg_rmse 0.02828; rg_cover95 0.9524 |
-| 02_ldsc_regression | dev | reference | reference | 597.56 | 587.6 | 7054.8 |  |  | h2_bias -0.004087; h2_rmse 0.03089; h2_cover95 0.8125; rg_bias -0.007124; rg_rmse 0.02828; rg_cover95 0.9524 |
-| 02_ldsc_regression | test | ours.t1 | yes | 56.49 | 51.83 | 1405.8 | 10.3 | 5.04 | h2_bias -0.00862; h2_rmse 0.01629; h2_cover95 0.6875; rg_bias -0.003848; rg_rmse 0.02963; rg_cover95 1 |
-| 02_ldsc_regression | test | ours.t8 | yes | 29.25 | 67.2 | 1342.9 | 19.9 | 5.27 | h2_bias -0.00862; h2_rmse 0.01629; h2_cover95 0.6875; rg_bias -0.003848; rg_rmse 0.02963; rg_cover95 1 |
-| 02_ldsc_regression | test | reference | reference | 581.96 | 577.36 | 7081.4 |  |  | h2_bias -0.00862; h2_rmse 0.01629; h2_cover95 0.6875; rg_bias -0.003848; rg_rmse 0.02963; rg_cover95 1 |
-| 02_ldsc_regression | multi | ours.t1 | yes | 58.61 | 55.86 | 1406.4 | 19.57 | 5.07 | h2_bias -0.001579; h2_rmse 0.02306; h2_cover95 0.875; rg_bias 0.0004621; rg_rmse 0.03367; rg_cover95 0.9556 |
-| 02_ldsc_regression | multi | ours.t8 | yes | 18.37 | 69.72 | 1346.1 | 62.45 | 5.29 | h2_bias -0.001579; h2_rmse 0.02306; h2_cover95 0.875; rg_bias 0.0004621; rg_rmse 0.03367; rg_cover95 0.9556 |
-| 02_ldsc_regression | multi | reference | reference | 1147.25 | 1129.19 | 7125.6 |  |  | h2_bias -0.001579; h2_rmse 0.02306; h2_cover95 0.875; rg_bias 0.0004605; rg_rmse 0.03367; rg_cover95 0.9556 |
+| 02_ldsc_regression | dev | ours.t1 | yes | 68.51 | 55.43 | 1388.3 | 8.99 | 5.15 | h2_bias -0.004087; h2_rmse 0.03089; h2_cover95 0.8125; rg_bias -0.007124; rg_rmse 0.02828; rg_cover95 0.9524 |
+| 02_ldsc_regression | dev | ours.t8 | yes | 29.94 | 68.3 | 1346.8 | 20.57 | 5.31 | h2_bias -0.004087; h2_rmse 0.03089; h2_cover95 0.8125; rg_bias -0.007124; rg_rmse 0.02828; rg_cover95 0.9524 |
+| 02_ldsc_regression | dev | reference | reference | 615.95 | 590.78 | 7152.5 |  |  | h2_bias -0.004087; h2_rmse 0.03089; h2_cover95 0.8125; rg_bias -0.007124; rg_rmse 0.02828; rg_cover95 0.9524 |
+| 02_ldsc_regression | test | ours.t1 | yes | 53.49 | 51.29 | 1406.2 | 12.29 | 5.06 | h2_bias -0.00862; h2_rmse 0.01629; h2_cover95 0.6875; rg_bias -0.003848; rg_rmse 0.02963; rg_cover95 1 |
+| 02_ldsc_regression | test | ours.t8 | yes | 29.13 | 66.89 | 1332.4 | 22.56 | 5.34 | h2_bias -0.00862; h2_rmse 0.01629; h2_cover95 0.6875; rg_bias -0.003848; rg_rmse 0.02963; rg_cover95 1 |
+| 02_ldsc_regression | test | reference | reference | 657.31 | 651.61 | 7112.1 |  |  | h2_bias -0.00862; h2_rmse 0.01629; h2_cover95 0.6875; rg_bias -0.003848; rg_rmse 0.02963; rg_cover95 1 |
+| 02_ldsc_regression | multi | ours.t1 | yes | 57.28 | 55.91 | 1406.2 | 19.87 | 5.07 | h2_bias -0.001579; h2_rmse 0.02306; h2_cover95 0.875; rg_bias 0.0004621; rg_rmse 0.03367; rg_cover95 0.9556 |
+| 02_ldsc_regression | multi | ours.t8 | yes | 19.3 | 70.18 | 1343.7 | 58.98 | 5.31 | h2_bias -0.001579; h2_rmse 0.02306; h2_cover95 0.875; rg_bias 0.0004621; rg_rmse 0.03367; rg_cover95 0.9556 |
+| 02_ldsc_regression | multi | reference | reference | 1138.31 | 1130.3 | 7132.5 |  |  | h2_bias -0.001579; h2_rmse 0.02306; h2_cover95 0.875; rg_bias 0.0004605; rg_rmse 0.03367; rg_cover95 0.9556 |
 | 03_mesc | dev | ours.t1 | yes | 69.96 | 67.66 | 200.1 | 6.4 | 0.9 | h2med_rel_bias -0.4249; h2med_rmse 0.005042; prop_bias -0.04581; prop_rmse 0.08254 |
 | 03_mesc | dev | ours.t8 | yes | 59.65 | 141.74 | 213.2 | 7.51 | 0.84 | h2med_rel_bias -0.4249; h2med_rmse 0.005042; prop_bias -0.04581; prop_rmse 0.08254 |
 | 03_mesc | dev | reference | reference | 448.06 | 353.03 | 179.6 |  |  | h2med_rel_bias -0.4179; h2med_rmse 0.005006; prop_bias -0.04385; prop_rmse 0.08214 |

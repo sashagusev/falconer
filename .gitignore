@@ -13,3 +13,5 @@ finemap/Rlib_local/
 *.RData
 # site paths of the evaluation scripts (see eval/env/site.example.sh)
 eval/env/site.sh
+# the hand-off package for the model evaluation is a separate repository
+handoff/

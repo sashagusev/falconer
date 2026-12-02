@@ -108,7 +108,9 @@ any grouping (`ours.sh` runs all traits of a kind in one process).
 
 * **Track A (same output).**  Log values and the rg summary tables within 1.5e-4 absolute
   (they are printed with four decimals: one unit of the last digit), rg tables additionally
-  2e-4 relative (z and p are printed with four significant digits); every cell of the
+  2e-4 relative; the p-values of the rg tables within 1.5e-3 relative (`ldsc.py` prints
+  them with four decimals of the mantissa in scientific notation, so an absolute rule
+  would not constrain a small p-value); every cell of the
   `.results` files within 1e-5 relative + 1e-7 absolute.
 * **Track B (accuracy against simulation truth; simulated traits only).**  Truth
   (`make_truth.py`, `truth/<set>/sim.{h2,enrichment,rg}.tsv`): the expected heritability of
@@ -143,3 +145,13 @@ any grouping (`ours.sh` runs all traits of a kind in one process).
   heritability fits with a single LD Score; alleles that do not match between two traits
   raise an error rather than being dropped.  A Track A submission has to reproduce such
   rules, a Track B submission does not.
+* The rg summary table is printed by pandas at four digits of precision: a column holding
+  a non-zero value below 1e-4 is printed in scientific notation as a whole (so p-values
+  keep four significant digits), other columns with four decimals.  Until December 2026
+  `fastldsc` printed four fixed decimals, so small p-values read 0.0000, and this scorer's
+  absolute tolerance did not notice.  Both are fixed (`ldsc/tests/test_rg_table.py`
+  compares the formatting with text from pandas 0.20.3), and the task was recorded again
+  with the current code, published tool and ours back to back.  Between the two
+  recordings the published tool's own time on `test` moved from 582 s to 657 s (its two
+  baseline-LD runs: 304 s, then 372 s) on the same idle node, while ours took 56 s and
+  53 s: the speed-up on `test` (10.3x before, 12.3x now) is known no better than that.

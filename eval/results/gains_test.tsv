@@ -1,6 +1,6 @@
 task	speedup_t1	speedup_t8	memory_ratio_t1
 01_ldscore	8.03	31.75	2.19
-02_ldsc_regression	10.3	19.9	5.04
+02_ldsc_regression	12.29	22.56	5.06
 03_mesc	5.73	6.77	0.88
 04_sldp	2.87	4.71	2.22
 05_twas_weights	12.11	61.16	2.24

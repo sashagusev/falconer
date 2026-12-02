@@ -106,7 +106,10 @@ ref_rg, sub_rg = rg_table(a.reference), rg_table(a.submission)
 # log lines are printed with 4 decimals: allow one unit of the last printed digit
 checks['h2 logs'] = E.compare_tables(ref_h2, sub_h2, 'trait', rtol=0.0, atol=1.5e-4)
 checks['partitioned h2 logs'] = E.compare_tables(ref_pt, sub_pt, 'trait', rtol=0.0, atol=1.5e-4)
-checks['rg summary tables'] = E.compare_tables(ref_rg, sub_rg, ['p1', 'p2'], rtol=2e-4, atol=1.5e-4, ignore=('run',))
+checks['rg summary tables'] = E.compare_tables(ref_rg, sub_rg, ['p1', 'p2'], rtol=2e-4, atol=1.5e-4, ignore=('run', 'p'))
+# p-values are printed with 4 significant digits: a relative rule (an absolute one would not constrain small p)
+if len(ref_rg) and 'p' in ref_rg.columns and 'p' in sub_rg.columns:
+    checks['rg p-values'] = E.compare_tables(ref_rg[['p1', 'p2', 'p']], sub_rg[['p1', 'p2', 'p']], ['p1', 'p2'], rtol=1.5e-3, atol=1e-300)
 for p in sorted(glob.glob(os.path.join(a.reference, 'part.*.results'))):
     b = os.path.basename(p)
     q = os.path.join(a.submission, b)

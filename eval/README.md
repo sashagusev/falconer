@@ -26,6 +26,7 @@ eval/
   data/     inputs: public reference data and simulated data          [cluster only]
   tools/    source of the published tools, as benchmarked               [cluster only]
   suite/    frozen copy of the Falconer repository ("ours"); COMMIT has its git hash [cluster only]
+            (tasks added or recorded again later run from a newer copy, named in their env/*.sh)
   tasks/<NN_name>/
     task.md        the task: goal in plain language, published method, inputs, required
                    outputs, scoring, prior art

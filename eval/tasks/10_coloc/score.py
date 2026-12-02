@@ -45,6 +45,8 @@ for locus in loci.locus:
         continue
     checks[locus + '.abf'] = E.compare_tables(ra, sa, KEY_A, rtol=0.0, atol=ABF_ATOL, ignore=('locus',))
     checks[locus + '.susie'] = E.compare_tables(rs, ss, KEY_S, rtol=0.0, atol=SUSIE_ATOL, ignore=('locus', 'hit1', 'hit2'))
+    if len(rs) and not all(c in ss.columns for c in ['hit1', 'hit2']):
+        hits['columns_missing'] = True          # the lead variants are part of the required output
     if len(rs) and all(c in ss.columns for c in KEY_S + ['hit1', 'hit2']):
         m = rs.merge(ss, on=KEY_S, suffixes=('', '_sub'))
         cl = ldclass[locus]
@@ -55,7 +57,7 @@ for locus in loci.locus:
             hits['identical'] += int(same.sum())
             hits['equivalent'] += int((eq & ~same).sum())
             hits['different'] += int((~eq).sum())
-hits['pass'] = hits['different'] == 0
+hits['pass'] = hits['different'] == 0 and not hits.get('columns_missing')
 checks['lead_variants'] = hits
 
 

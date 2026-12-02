@@ -110,7 +110,8 @@ wraps every timed command as `$TI <label> OUTDIR/perf.tsv -- <command>`, with la
   fit, about 1e-7, see task 09; fastStatGen differs from coloc by at most 7.4e-9 over both
   sets).  `hit1` / `hit2` must be the same variant or one with
   identical genotypes in the LD panel (exactly tied Bayes factors; reported as identical /
-  equivalent / different, only "different" fails).
+  equivalent / different, only "different" fails; a result without the `hit1` / `hit2`
+  columns fails).
 * **Track B (same goal).**  Truth per trait pair (`truth/<set>/pairs.tsv`): `shared` (at
   least one causal variant in common, or two with identical genotypes), `distinct` (both
   traits have causal variants, none in common), `one`, `none`.  A hypothesis is *called*

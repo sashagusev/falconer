@@ -99,7 +99,9 @@ wrapped as `$TI <label> OUTDIR/perf.tsv -- <command>` (labels `expscore.*`, `h2m
 
 * **Track A (same output)** is defined on the deterministic part of MESC, the regression:
   every cell of `fixed.sim.<k>.all.h2med` and `fixed.sim.<k>.categories.h2med` within 1e-6
-  relative + 1e-9 absolute of MESC's.
+  relative + 1e-9 absolute of MESC's.  A run with nothing to compare fails, and the step-1
+  files (`own.*`) must be present: step 1 is part of the task even though its values are
+  not gated.
   The expression scores a tool builds itself are compared with MESC's **for information
   only** (correlation of cis-heritabilities and of each expression-score column, genes per
   bin, and the difference of the resulting `h2med` in units of its standard error): MESC

@@ -94,8 +94,9 @@ timed command as `$TI <label> OUTDIR/perf.tsv -- <command>`.
 ## Scoring (`score.py`)
 
 * **Track A (same output).**  `PRAD.focus.tsv`: rows matched by (`block`, `ens_gene_id`,
-  `mol_name`); text cells equal, numeric cells within one unit of the last printed digit
-  (pyfocus prints TWAS z and PIPs with 3 significant digits); the database labels `tissue`
+  `mol_name`); text cells equal, numeric cells within one unit of the last digit pyfocus
+  prints (TWAS z and PIPs with 3 significant digits; a submission that prints fewer digits
+  does not get a wider tolerance); the database labels `tissue`
   and `ref_name` are not compared.  `genelevel.pips.tsv`: every PIP within 1e-6 and the
   same credible-set flags.
 * **Track B (gene-level simulation).**  From `genelevel.pips.tsv` and the truth:

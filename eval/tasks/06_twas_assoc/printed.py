@@ -1,6 +1,6 @@
 """Comparison of two delimited result tables up to print rounding (after
 twas/bench/compare_tables.py): text cells must be equal; numeric cells agree when they
-differ by at most `ulp` units of the last printed digit (of the coarser of the two), or by
+differ by at most `ulp` units of the last digit the REFERENCE prints, or by
 a relative difference of at most `rtol`.  Comma-joined numbers compare element-wise."""
 import re
 
@@ -64,7 +64,7 @@ def compare(ref, sub, key=None, ignore=(), ulp=1.0, rtol=0.0, ties=None):
                         fa, fb = float(p_), float(q_)
                         d = abs(fa - fb)
                         rel = d / max(abs(fa), abs(fb), 1e-300)
-                        if d <= ulp * max(unit(p_), unit(q_)) * 1.0000001 or rel <= rtol:
+                        if d <= ulp * unit(p_) * 1.0000001 or rel <= rtol:        # p_ is the reference cell
                             maxrel = max(maxrel, rel)
                         else:
                             ok = False

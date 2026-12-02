@@ -36,5 +36,5 @@ for c in chrs:
             res['pass'] = bool(res.get('pass', False) and same)
         checks[stem] = res
 E.finish(a, equivalence=E.merge_checks(checks), accuracy=None,
-         steps=lambda label: label.split('.')[1],
+         steps=lambda label: label.split('.')[1] if '.' in label else label,
          notes='Track B not applicable: the statistic is defined by the published method.')

@@ -171,5 +171,5 @@ if per_gene:
     acc['headline'] = dict(r2_best=round(o['r2_best_all_heritable_genes'], 4),
                            genes_with_weights='%d/%d' % (o['with_weights'], o['heritable_genes']),
                            **{'r2_' + m: round(o['r2_' + m], 4) for m in ALL if 'r2_' + m in o})
-E.finish(a, equivalence=E.merge_checks(checks), accuracy=acc, steps=lambda label: label.split('.')[1],
+E.finish(a, equivalence=E.merge_checks(checks), accuracy=acc, steps=lambda label: label.split('.')[1] if '.' in label else label,
          notes='Track A counts gate, h2, top1, enet and blup; lasso is informational (FUSION draws its penalty at random).')

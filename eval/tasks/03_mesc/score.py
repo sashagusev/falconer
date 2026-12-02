@@ -49,6 +49,14 @@ for t in traits:
         if r is None:
             continue
         checks[name] = {'pass': False, 'error': 'missing'} if s is None else E.compare_tables(r, s, key, rtol=1e-6, atol=1e-9)
+if not checks:                 # nothing to compare is never a pass
+    checks['fixed files'] = {'pass': False, 'error': 'no fixed.* results in the reference directory'}
+# step 1 is part of the task: its outputs must exist (their values are informational, see below)
+import glob as _glob
+step1 = sorted(os.path.basename(f) for f in _glob.glob(os.path.join(a.reference, 'own.*')))
+missing1 = [f for f in step1 if not os.path.exists(os.path.join(a.submission, f))]
+if step1:
+    checks['step 1 outputs present'] = {'pass': not missing1, 'files_expected': len(step1), 'missing': missing1[:20]}
 eq = E.merge_checks(checks)
 eq['files'] = {'files_compared': len(checks), 'files_failed': [k for k, v in checks.items() if not v.get('pass')],
                'max_abs_diff': max([v.get('max_abs_diff', 0.0) for v in checks.values()] or [0.0]),

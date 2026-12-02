@@ -94,8 +94,9 @@ timed command as `$TI <label> OUTDIR/perf.tsv -- <command>`.
 ## Scoring (`score.py`)
 
 * **Track A (same output).**  Every table equal to FUSION's up to print rounding
-  (`printed.py`): text cells equal; numeric cells within one unit of the last printed digit
-  (FUSION prints rounded numbers; a difference of one in the last digit is a rounding tie).
+  (`printed.py`): text cells equal; numeric cells within one unit of the last digit FUSION prints
+  (FUSION prints rounded numbers; a difference of one in the last digit is a rounding tie;
+  a submission that prints fewer digits does not get a wider tolerance).
   `PANEL` and `FILE` (paths) are not compared.  For the post-processing files a relative
   difference of 0.5% is also accepted, because each side runs on its own TWAS table and a
   TWAS Z one printed unit apart moves the conditional statistics of its locus in the third
